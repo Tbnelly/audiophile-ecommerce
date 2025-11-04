@@ -1,9 +1,11 @@
 "use client";
 
+import { api } from "@/convex/_generated/api";
 import useCartStore from "@/hooks/useCartStore";
 import useModal from "@/hooks/useModal";
 import { getCartCount, getCartTotalAmount } from "@/utils/functions";
 import { FormFields } from "@/utils/types";
+import { useMutation } from "convex/react";
 import Image from "next/image";
 import { useMemo } from "react";
 import { FormProvider, SubmitHandler, useForm } from "react-hook-form";
@@ -13,8 +15,6 @@ import Portal from "../ui/Portal";
 import DetailsForm from "./DetailsForm";
 import OrderAcknowledgement from "./OrderAcknowledgement";
 import Summary from "./Summary";
-import { useMutation } from "convex/react";
-import { api } from "@/convex/_generated/api";
 
 const Content = () => {
   const { isModalOpen, modalRef, handleOpenModal } = useModal("main-overlayed");
@@ -33,7 +33,7 @@ const Content = () => {
         name: data.name,
         email: data.emailAddress,
         phone: data.phoneNumber,
-        address: data.yourAddress,
+        address: data.address,
         zipCode: data.zipCode,
         city: data.city,
         country: data.country,
@@ -58,7 +58,7 @@ const Content = () => {
             name: data.name,
             email: data.emailAddress,
             phone: data.phoneNumber,
-            address: data.yourAddress,
+            address: data.address,
             zipCode: data.zipCode,
             city: data.city,
             country: data.country,

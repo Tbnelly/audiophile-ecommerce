@@ -59,7 +59,7 @@ const DetailsForm = () => {
             <InputField
               className="sm:col-span-2"
               label="Your Address"
-              name="yourAddress"
+              name="address"
               placeholder="1137 Williams Avenue"
               registerOptions={{
                 required: "This field is required",

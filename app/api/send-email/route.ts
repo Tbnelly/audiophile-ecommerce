@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
-     console.log("📩 /api/send-email route called");
+  console.log("📩 /api/send-email route called");
+
   try {
     const body = await req.json();
     console.log("📦 Email Payload:", body);
@@ -19,7 +18,8 @@ export async function POST(req: Request) {
       <ul>
         ${items
           .map(
-            (item: any) => `<li>${item.quantity} × ${item.name} — $${item.price}</li>`
+            (item: any) =>
+              `<li>${item.quantity} × ${item.name} — $${item.price}</li>`
           )
           .join("")}
       </ul>
@@ -27,8 +27,11 @@ export async function POST(req: Request) {
       <p>We will email you when your order ships!</p>
     `;
 
+    // ✅ Move this here — after env vars are guaranteed available
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
     await resend.emails.send({
-      from: process.env.EMAIL_FROM!,
+      from: process.env.EMAIL_FROM ?? "no-reply@example.com",
       to: customer.email,
       subject: `Order Confirmation #${orderId}`,
       html: emailHtml,

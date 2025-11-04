@@ -44,7 +44,7 @@ export type FormFields = {
   name: string;
   emailAddress: string;
   phoneNumber: string;
-  address: string;
+  yourAddress: string;
   zipCode: string;
   city: string;
   country: string;

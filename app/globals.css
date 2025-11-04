@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-manrope);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .main-overlayed {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+    white-space: pre-line;
+  }
+
+  *:focus-visible {
+    @apply outline-dashed outline-[0.125rem] outline-accent-900 outline-offset-4;
+  }
+
+  input {
+    @apply caret-accent-900;
+  }
+
+  input:focus {
+    @apply outline outline-2 outline-offset-0;
+  }
+}
+
+@layer components {
+  .line-separator {
+    @apply before:h-[0.0625rem] before:bg-light-600 before:absolute before:top-0 before:z-[8] before:w-full before:sm:w-[calc(100%-5rem)] before:left-0 before:sm:left-[2.5rem];
+  }
+
+  .header-text {
+    @apply font-bold tracking-widest uppercase;
+  }
+
+  .detail-header {
+    @apply header-text text-2xl sm:text-[2rem] tracking-[0.0625rem] sm:tracking-[0.089375rem] text-dark-900;
+  }
+
+  .link {
+    @apply header-text text-sm text-light-100 hover:text-accent-900 hover-transition;
+  }
+
+  .in-link {
+    @apply group-hover:fill-accent-900 group-hover:text-accent-900 hover-transition;
+  }
+
+  .button {
+    @apply px-7 py-[0.9375rem] uppercase tracking-[0.0625rem] font-bold hover-transition inline-block text-[0.8125rem];
+  }
+
+  .accent-button {
+    @apply button bg-accent-900 hover:bg-accent-600 text-light-100;
+  }
+
+  .dark-button {
+    @apply button bg-dark-900 hover:bg-dark-600 text-light-100;
+  }
+
+  .outline-button {
+    @apply button border-[0.0625rem] border-dark-900 text-dark-900 hover:bg-dark-900 hover:text-light-100;
+  }
+
+  .link-button {
+    @apply hover:underline hover:underline-offset-[.25rem];
+  }
+
+  .spin-button {
+    @apply button w-[3.09375rem] h-[3.09375rem] p-0 aspect-square text-dark-500 text-base hover:text-accent-900 hover:bg-light-600;
+  }
+
+  .inputfield-grid {
+    @apply grid gap-x-4 gap-y-6 sm:grid-cols-2;
+  }
+}
+
+@layer utilities {
+  .hover-transition {
+    @apply transition-colors ease-in-out duration-300;
+  }
+
+  .sr-only {
+    border: 0 !important;
+    clip-path: inset(50%) !important;
+    height: 1px !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    position: absolute !important;
+    white-space: nowrap !important;
+    width: 1px !important;
+  }
+
+  /* test-overflow */
+  /* * {
+    border: 1px solid red;
+  } */
+}
+
+.dialog-enter {
+  opacity: 0;
+  margin-top: -6rem;
+}
+
+.dialog-enter-active {
+  opacity: 1;
+  margin-top: 0;
+  transition: opacity 300ms ease-out, margin-top 300ms ease-out;
+}
+
+.dialog-exit {
+  opacity: 1;
+  margin-top: 0;
+}
+
+.dialog-exit-active {
+  opacity: 0;
+  margin-top: -6rem;
+  transition: opacity 300ms ease-in, margin-top 300ms ease-in;
+}
+
+.overlay-enter {
+  opacity: 0;
+}
+
+.overlay-enter-active {
+  opacity: 1;
+  transition: opacity 300ms ease-out;
+}
+
+.overlay-exit {
+  opacity: 1;
+}
+
+.overlay-exit-active {
+  opacity: 0;
+  transition: opacity 300ms ease-in;
+}
+
+.cart-enter {
+  opacity: 0;
+  transform: scale(0);
+  margin-top: -5rem;
+  transform-origin: top right;
+}
+
+.cart-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  margin-top: 0;
+  transition: opacity 300ms ease-out, transform 300ms ease-out,
+    margin-top 300ms ease-out;
+}
+
+.cart-exit {
+  opacity: 1;
+  transform: scale(1);
+  margin-top: 0;
+  transform-origin: top right;
+}
+
+.cart-exit-active {
+  opacity: 0;
+  transform: scale(0);
+  margin-top: -5rem;
+  transition: opacity 300ms ease-in, transform 300ms ease-in,
+    margin-top 300ms ease-out;
+}
+
+.floating-bar-enter {
+  opacity: 0;
+  margin-left: -5rem;
+}
+
+.floating-bar-enter-active {
+  opacity: 1;
+  margin-left: 0;
+  transition: opacity 300ms ease-out, margin-left 300ms ease-out;
+}
+
+.floating-bar-exit {
+  opacity: 1;
+  margin-left: 0;
+}
+
+.floating-bar-exit-active {
+  opacity: 0;
+  margin-left: -5rem;
+  transition: opacity 300ms ease-in, margin-left 300ms ease-out;
+}
